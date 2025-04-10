@@ -25,6 +25,7 @@ public class AccountController {
         this.accountService = accountService;
     }
 
+    //TODO shift to AdminController
     @GetMapping("/all")
     public List<AccountResponse> findAll(){
         return this.accountFacade.findAll();

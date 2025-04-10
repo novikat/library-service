@@ -1,0 +1,12 @@
+insert into category(id, version, name) values ('ccc2c202-38e3-494f-bee6-dbf306250dea', 0, 'novel');
+insert into category(id, version, name) values ('79ddeb98-bc02-4c13-ac61-3756cf1d2c60', 0, 'romance');
+insert into author(id, version, first_name, last_name) values ('4b1770b6-ce0c-4ec6-bc10-f87bb9d9b9e6', 0, 'Ray', 'Bradbury');
+insert into author(id, version, first_name, last_name) values ('c598bb64-9368-447f-92a5-3d157c6b61da', 0, 'Walter', 'Scott');
+insert into book(id, version, title) values ('1fdb1644-46c7-4ad9-8f91-b2b966c4596e', 0, 'Dandelion wine');
+insert into book(id, version, title) values ('b85498c5-a021-46bf-a020-72d511ac56da', 0, 'Ivanhoe');
+insert into account(id, version, username, email) values ('708fa872-e670-4510-b4a6-dfd4f24de4f7', 0, 'username2', 'email2@gmail.com');
+insert into account(id, version, username, email) values ('98496a10-e018-47fd-9746-e7097bb5fa59', 0, 'username1', 'email1@gmail.com');
+insert into book_author(book_id, author_id) values ('1fdb1644-46c7-4ad9-8f91-b2b966c4596e', '4b1770b6-ce0c-4ec6-bc10-f87bb9d9b9e6');
+insert into book_author(book_id, author_id) values ('b85498c5-a021-46bf-a020-72d511ac56da', 'c598bb64-9368-447f-92a5-3d157c6b61da');
+insert into account_book(account_id, book_id) values ('708fa872-e670-4510-b4a6-dfd4f24de4f7', '1fdb1644-46c7-4ad9-8f91-b2b966c4596e');
+insert into book_category(book_id, category_id) values ('1fdb1644-46c7-4ad9-8f91-b2b966c4596e', 'ccc2c202-38e3-494f-bee6-dbf306250dea');

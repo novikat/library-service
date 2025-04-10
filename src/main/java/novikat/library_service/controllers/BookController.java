@@ -48,7 +48,8 @@ public class BookController {
 
     @PostMapping()
     public BookDetailedResponse create(@RequestBody final CreateBookRequest request){
-        return this.bookFacade.create(request);
+        BookDetailedResponse bookDetailedResponse = this.bookFacade.create(request);
+        return bookDetailedResponse;
     }
     @DeleteMapping()
     public void delete(@RequestParam final UUID id){
