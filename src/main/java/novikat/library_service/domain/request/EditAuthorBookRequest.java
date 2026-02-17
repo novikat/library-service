@@ -9,5 +9,5 @@ public record EditAuthorBookRequest(
         UUID bookId,
         @NonNull
         UUID authorId
-){
+) {
 }

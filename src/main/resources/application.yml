@@ -2,39 +2,46 @@ spring:
   application:
     name: library-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/library_db
-    username: postgres
-    password: katya
+    url: jdbc:postgresql://localhost:5434/library_db
+    username: user
+    password: password
   sql:
     init:
       mode: always
-  docker:
-    compose:
-      enabled: false
   security:
     oauth2:
-      client:
-        provider:
-          keycloak:
-            issuer-uri: http://localhost:8081/realms/library
-            user-name-attribute: preferred_username
-        registration:
-          keycloak:
-            client-id: library-app
-            client-secret: 8s08XP7AFSrxJoPbjgjY7YLUPHL89J3S
-            scope: openid
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8083/realms/novikat
+#      client:
+#        provider:
+#          keycloak:
+#            issuer-uri: http://localhost:8083/realms/gateway
+#            user-name-attribute: preferred_username
+#        registration:
+#          keycloak:
+#            client-id: gateway
+#            client-secret: CoyHOVs10RsMhNX7BEpxnFWJWKl0xZAU
+#            scope: openid
 server:
   port: 8080
 keycloak:
-  server-uri: http://localhost:8081
-  realm: library
-  admin-client-secret: aWhBxEBxW9jR20jdxm8vFxzTOpAUUCBU
-  admin-client-id: admin-cli
-logging:
-  level:
-    org.hibernate.SQL: DEBUG
-    org.hibernate.orm.jdbc.bind: DEBUG
-    com.baeldung.cloud.openfeign.client.JSONPlaceHolderClient: DEBUG
+  admin:
+    server-uri: http://localhost:8083
+    realm: novikat
+    client-secret: wgPNdgoW7KKFEdyjAAcCrZU5v06sqt0C
+    client-id: admin-cli
+#logging:
+#  level:
+#    org.hibernate.SQL: DEBUG
+#    org.hibernate.orm.jdbc.bind: DEBUG
+#    com.baeldung.cloud.openfeign.client.JSONPlaceHolderClient: DEBUG
+#    org.springframework.security.web.FilterChainProxy: DEBUG
+#    org.springframework.security.web.util.matcher: TRACE
+#    org.keycloak.admin.client: DEBUG
+#    org.jboss.resteasy.client.jaxrs: DEBUG
+#    org.jboss.resteasy.client.jaxrs.internal: TRACE
+#    org.apache.http: DEBUG
 eureka:
   client:
     server-url:

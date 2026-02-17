@@ -1,9 +1,0 @@
-services:
-  db_pg_15:
-    image: postgres:15
-    environment:
-      - POSTGRES_DB=library_db
-      - POSTGRES_PASSWORD=password
-      - POSTGRES_USER=myuser
-    ports:
-      - 5432
