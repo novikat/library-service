@@ -12,7 +12,7 @@ spring:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:8083/realms/novikat
+          issuer-uri: http://localhost:8083/realms/library
 #      client:
 #        provider:
 #          keycloak:
@@ -28,8 +28,8 @@ server:
 keycloak:
   admin:
     server-uri: http://localhost:8083
-    realm: novikat
-    client-secret: wgPNdgoW7KKFEdyjAAcCrZU5v06sqt0C
+    realm: library
+    client-secret: Pl14cuzhZdM0mg30FhIFeujxGbxDOcZ4
     client-id: admin-cli
 #logging:
 #  level:

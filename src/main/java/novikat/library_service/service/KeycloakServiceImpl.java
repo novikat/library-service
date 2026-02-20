@@ -91,7 +91,7 @@ public class KeycloakServiceImpl implements KeycloakService {
         int status = response.getStatus();
         response.close();
 
-        if(status != 204){
+        if (status != 204) {
             throw new KeycloakException("Failed to delete keycloak user");
         }
     }

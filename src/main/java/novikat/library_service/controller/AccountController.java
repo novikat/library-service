@@ -59,7 +59,7 @@ public class AccountController {
         return this.accountFacade.getFavoriteBooks(id, pageable);
     }
 
-    @PutMapping("/{id}/favorites")
+    @PostMapping("/{id}/favorites")
     public void addFavoriteBook(@PathVariable UUID id, @RequestParam UUID bookId) {
         this.accountFacade.addFavoriteBook(id, bookId);
     }

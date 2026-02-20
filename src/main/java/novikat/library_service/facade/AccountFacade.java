@@ -9,7 +9,6 @@ import novikat.library_service.domain.request.UpdateAccountRequest;
 import novikat.library_service.domain.response.AccountResponse;
 import novikat.library_service.domain.response.BookWithAuthorsStringResponse;
 import novikat.library_service.exception.AccountManagementException;
-import novikat.library_service.exception.KeycloakException;
 import novikat.library_service.mapper.AccountMapper;
 import novikat.library_service.mapper.BookMapper;
 import novikat.library_service.service.AccountService;
@@ -73,7 +72,7 @@ public class AccountFacade {
     public AccountResponse update(UUID id, UpdateAccountRequest request) {
         Account account = this.accountService.findById(id);
         if (!this.validateOwnership(account.getUsername())
-                        && !this.authenticationService.evaluateByRole(Role.ADMIN)
+                && !this.authenticationService.evaluateByRole(Role.ADMIN)
         ) {
             throw new AccountManagementException("Authenticated user does not have rights to update account other than it`s own");
         } else {
